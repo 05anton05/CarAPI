@@ -10,7 +10,10 @@ namespace CarApi.Controllers
         private static readonly List<Car> cars = new();
 
         [HttpGet]
-        public IActionResult GetAll() => Ok(cars);
+        public IActionResult GetAll()
+        {
+            return Ok(cars);
+        }
 
         [HttpGet("{id}")]
         public IActionResult Get(int id)
@@ -30,7 +33,11 @@ namespace CarApi.Controllers
         public IActionResult Update(int id, Car updated)
         {
             var existing = cars.FirstOrDefault(c => c.Id == id);
-            if (existing == null) return NotFound();
+            if (existing == null)
+            {
+                return NotFound();
+            }
+
             existing.Brand = updated.Brand;
             existing.Year = updated.Year;
             return NoContent();
@@ -40,7 +47,11 @@ namespace CarApi.Controllers
         public IActionResult Delete(int id)
         {
             var car = cars.FirstOrDefault(c => c.Id == id);
-            if (car == null) return NotFound();
+            if (car == null)
+            {
+                return NotFound();
+            }
+
             cars.Remove(car);
             return NoContent();
         }
